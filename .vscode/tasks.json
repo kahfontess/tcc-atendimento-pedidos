@@ -1,0 +1,8 @@
+{
+  "version":"2.0.0",
+  "tasks":[
+    {"label":"TCC: executar","type":"shell","command":"powershell","args":["-NoProfile","-File","${workspaceFolder}/run.ps1","-Action","Run"],"options":{"cwd":"${workspaceFolder}"},"problemMatcher":[],"isBackground":true},
+    {"label":"TCC: testar","type":"shell","command":"powershell","args":["-NoProfile","-File","${workspaceFolder}/run.ps1","-Action","Test"],"options":{"cwd":"${workspaceFolder}"},"problemMatcher":[],"group":"test"},
+    {"label":"TCC: compilar","type":"shell","command":"powershell","args":["-NoProfile","-File","${workspaceFolder}/run.ps1","-Action","Build"],"options":{"cwd":"${workspaceFolder}"},"problemMatcher":[],"group":"build"}
+  ]
+}

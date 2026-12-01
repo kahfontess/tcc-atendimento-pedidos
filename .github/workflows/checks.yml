@@ -1,0 +1,27 @@
+name: Build and integration checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+        working-directory: client
+      - run: npm run build
+        working-directory: client
+      - run: dotnet restore server/Atendimento.Api.csproj --locked-mode
+      - run: dotnet build server/Atendimento.Api.csproj --no-restore
+      - run: python tests/test_api.py
